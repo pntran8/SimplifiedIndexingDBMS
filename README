@@ -1,0 +1,221 @@
+Phuong Tran
+901007688
+
+# Section I:
+I ran it with `java Main.java` and didn't have to compile. I am using Java v27.
+
+# Section II:
+It should all be working. This is what I used to test it:
+
+Test 1: equality without indexes  
+`SELECT * FROM Project2Dataset WHERE RandomV = 1234`  
+Output:  
+```
+F30-Rec099, Name099, address099, 1234...enior Year\DB2\p
+F72-Rec051, Name051, address051, 1234...
+F73-Rec061, Name061, address061, 1234...mmand
+F86-Rec050, Name050, address050, 1234...
+4 record(s) found
+Method used: Table Scan
+Time taken: 191.917 ms
+Data files read: 99
+
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 2: range without indexes  
+`SELECT * FROM Project2Dataset WHERE RandomV > 1000 AND RandomV < 2000`  
+Output:
+```
+<... a LOT of records found...>
+F99-Rec080, Name080, address080, 1103...
+F99-Rec082, Name082, address082, 1522...
+F99-Rec083, Name083, address083, 1403...
+F99-Rec086, Name086, address086, 1596...
+1963 record(s) found
+Method used: Table Scan
+Time taken: 107.641 ms
+Data files read: 99
+
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 3: inequality without indexes  
+`SELECT * FROM Project2Dataset WHERE RandomV != 1234`  
+Output:
+```
+<... also a lot of records found>
+F99-Rec096, Name096, address096, 0297...
+F99-Rec097, Name097, address097, 2784...
+F99-Rec098, Name098, address098, 4029...
+F99-Rec099, Name099, address099, 4280...
+F99-Rec100, Name100, address100, 3453...
+9896 record(s) found
+Time taken: 99.748 ms
+Data files read: 99
+
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 4: create indexes  
+`CREATE INDEX ON Project2Dataset (RandomV)`  
+Output:
+```
+CREATE INDEX ON Project2Dataset (RandomV)
+The hash-based and array-based indexes are built successfully
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 5: equality with index  
+`SELECT * FROM Project2Dataset WHERE RandomV = 1234`  
+Output:
+```
+SELECT * FROM Project2Dataset WHERE RandomV = 1234
+F30-Rec099, Name099, address099, 1234...
+F72-Rec051, Name051, address051, 1234...
+F73-Rec061, Name061, address061, 1234...
+F86-Rec050, Name050, address050, 1234...
+4 record(s) found
+Method used: Hash-based index
+Time taken: 4.896 ms
+Data files read: 4
+
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 6: equality with no matches  
+`SELECT * FROM Project2Dataset WHERE RandomV = 9999`  
+Output:
+```
+SELECT * FROM Project2Dataset WHERE RandomV = 9999
+0 record(s) found
+Method used: Hash-based index
+Time taken: 0.010 ms
+Data files read: 0
+
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 7: range w array index  
+`SELECT * FROM Project2Dataset WHERE RandomV > 1000 AND RandomV < 2000`  
+Output:
+```
+<also a lot of records found>
+F69-Rec016, Name016, address016, 1996...
+F64-Rec027, Name027, address027, 1997...
+F79-Rec068, Name068, address068, 1997...
+F20-Rec013, Name013, address013, 1999...
+F68-Rec029, Name029, address029, 1999...
+F74-Rec048, Name048, address048, 1999...
+1963 record(s) found
+Method used: Array-based index
+Time taken: 1344.368 ms
+Data files read: 99
+
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 8: small range  
+`SELECT * FROM Project2Dataset WHERE RandomV > 1 AND RandomV < 10`  
+Output:
+```
+SELECT * FROM Project2Dataset WHERE RandomV > 1 AND RandomV < 10
+F56-Rec074, Name074, address074, 0002...
+F61-Rec078, Name078, address078, 0002...
+F31-Rec034, Name034, address034, 0003...
+F61-Rec030, Name030, address030, 0004...
+F88-Rec042, Name042, address042, 0004...
+F38-Rec026, Name026, address026, 0005...
+F11-Rec010, Name010, address010, 0006...
+F13-Rec081, Name081, address081, 0006...
+F51-Rec097, Name097, address097, 0006...
+F36-Rec031, Name031, address031, 0008...
+10 record(s) found
+Method used: Array-based index
+Time taken: 8.758 ms
+Data files read: 9
+
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 9: empty range  
+`SELECT * FROM Project2Dataset WHERE RandomV > 100 AND RandomV < 100`  
+Output:
+```
+SELECT * FROM Project2Dataset WHERE RandomV > 100 AND RandomV < 100
+0 record(s) found
+Method used: Array-based index
+Time taken: 0.009 ms
+Data files read: 0
+
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 10: inequality w indexes created  
+`SELECT * FROM Project2Dataset WHERE RandomV != 1234`  
+Output:
+```
+<also a lot of records>
+F99-Rec097, Name097, address097, 2784...
+F99-Rec098, Name098, address098, 4029...
+F99-Rec099, Name099, address099, 4280...
+F99-Rec100, Name100, address100, 3453...
+9896 record(s) found
+Time taken: 111.244 ms
+Data files read: 99
+
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 11: rebuilt indexes  
+`CREATE INDEX ON Project2Dataset (RandomV)`  
+Output:
+```
+CREATE INDEX ON Project2Dataset (RandomV)
+The hash-based and array-based indexes are built successfully
+
+Program is ready and waiting for user command
+=======
+```
+
+Test 12: equality after rebuilding  
+`SELECT * FROM Project2Dataset WHERE RandomV = 1234`  
+Output:
+```
+SELECT * FROM Project2Dataset WHERE RandomV = 1234
+F30-Rec099, Name099, address099, 1234...
+F72-Rec051, Name051, address051, 1234...
+F73-Rec061, Name061, address061, 1234...
+F86-Rec050, Name050, address050, 1234...
+4 record(s) found
+Method used: Hash-based index
+Time taken: 7.065 ms
+Data files read: 4
+
+
+Program is ready and waiting for user command
+=======
+```
+
+# Section III
+A lot of my design choices were in regards to the formatting. So I added a couple empty lines and section markers to distinctly separate different commands and their outputs.
